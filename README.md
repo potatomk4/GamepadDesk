@@ -1,42 +1,125 @@
-# Gamepad Desk 1.3.1
+# Gamepad Desk 1.4.0
 
-Программа для Windows 10 и 11 превращает движения и нажатия геймпада в действия мыши и клавиатуры.
+A free Windows 10 and 11 application that turns your gamepad into a mouse and keyboard.
 
-## Запуск
+## 🌍 Interface Languages
 
-1. Запустите `GamepadDesk-1.3.1.exe` и подключите контроллер. При сборке из исходников файл называется `GamepadDesk.exe`.
-2. Проверьте название устройства и подсветку на странице «Назначения».
-3. Нажмите «Включить». По умолчанию левый стик двигает курсор, правый прокручивает страницу, нижняя кнопка выполняет ЛКМ, правая выполняет ПКМ.
-4. Для остановки нажмите «Остановить» или Ctrl + Alt + F10, если сочетание доступно в Windows. Для XInput и PlayStation также можно удерживать Back + Start или Share + Options одну секунду.
+- English
+- 简体中文 (Simplified Chinese)
+- Українська (Ukrainian)
+- Русский (Russian)
+- Español (Spanish)
+- Deutsch (German)
+- Français (French)
 
-Нажмите на кнопку схемы или действие в списке, чтобы изменить назначение. Во время редактирования вывод приостанавливается и возобновляется после отпускания кнопок и стиков. Для стиков доступны курсор, прокрутка, WASD и стрелки.
+Change the language under **Settings → Interface language**. Your selection is saved automatically.
 
-## Нажатия
+## ✨ Features
 
-В окне назначения выберите тип нажатия и действие. Можно назначить мышь, колесо, клавишу или сочетание клавиш. Если задано только обычное нажатие, действие удерживается вместе с кнопкой. При назначении двойного или долгого нажатия обычное действие выполняется после отпускания и, при наличии двойного нажатия, после ожидания второго нажатия. Долгое нажатие удерживает выбранное действие до отпускания кнопки.
+- Mouse and keyboard control using a gamepad
+- Xbox, DualSense, DualShock 4 and generic controller support
+- Custom button mappings
+- Double press and long press actions
+- Keyboard shortcuts and key combinations
+- Cursor speed and smoothing controls
+- Stick calibration
+- Adjustable dead zones
+- Vibration testing
+- Minimalist controller diagram
+- Three interface themes
+- Minimize to system tray
+- Optional Windows startup
+- Save and load profiles
+- Seven interface languages
 
-Интервал двойного нажатия и время удержания меняются в разделе «Параметры». Там же настраиваются скорость, плавность курсора и мёртвая зона.
+## 🚀 Getting Started
 
-## Калибровка и вибрация
+1. Download `GamepadDesk-1.4.0.exe`.
+2. Connect your gamepad to your computer.
+3. Launch the application.
+4. Choose your preferred language in Settings.
+5. Configure your buttons under **Mappings**.
+6. Press **Enable**.
 
-В параметрах запустите калибровку, не трогайте стики первые две секунды, затем прокрутите оба стика по кругу. Результат применяется к контроллеру с тем же названием подключения. Кнопка сброса удаляет калибровку. Тест вибрации отправляет короткий импульс совместимому контроллеру.
+By default, the left stick moves the cursor, the right stick scrolls, the bottom face button performs a left click, and the right face button performs a right click.
 
-## Контроллеры
+To stop output, press **Stop** or Ctrl + Alt + F10 if the shortcut is available in Windows. On supported controllers, you can also hold Back + Start or Share + Options for one second.
 
-Программа ищет DualSense и DualShock 4 через HID, затем XInput и обычные контроллеры Windows через WinMM. Используется первый найденный контроллер. Схемы PlayStation и XInput подсвечивают нажатые кнопки. Для остальных устройств схема условная, а оси стиков и курков можно выбрать в параметрах. Курок по оси срабатывает при отклонении более чем на 40% от центра в указанную сторону.
+## 🎮 Button Mapping
 
-Доступность ввода и вибрации зависит от подключения и драйвера. Некоторые игры и окна с повышенными правами могут не принимать синтетический ввод. Программа работает глобально, пока включён вывод.
+Select a button on the controller diagram or click its action in the list.
 
-## Оформление и запуск Windows
+Each button supports single press, double press and long press actions. You can assign a keyboard key, key combination, mouse button or scrolling action.
 
-В параметрах доступны чёрная, белая и серая темы. Значок Gamepad Desk отображается в области уведомлений. При включённом сворачивании в трей кнопка сворачивания скрывает окно. Кнопка «В трей» вверху окна работает отдельно от этого параметра. Щелчок по значку открывает окно, контекстное меню позволяет остановить вывод или выйти. Кнопка закрытия окна завершает программу.
+Available stick modes include mouse cursor, scrolling, WASD and arrow keys.
 
-Автозапуск включается отдельно в параметрах. При входе в Windows программа запускается в трее с включённым выводом. Выключение этой настройки удаляет запись автозапуска. После перехода на новую версию выключите и снова включите автозапуск, чтобы обновить путь к программе.
+Output pauses while editing and resumes after you release the buttons and sticks.
 
-Профиль автоматически сохраняется в `%LOCALAPPDATA%\GamepadDesk\profile.json`. Кнопки «Сохранить…» и «Открыть…» позволяют переносить профили в формате JSON.
+## ⚙️ Settings
 
-## Сборка
+The Settings page lets you configure the interface language, theme, cursor speed, smoothing, dead zone and scroll speed.
 
-На Windows с .NET Framework 4.x и его компилятором запустите `Build.ps1` в PowerShell. Скрипт создаст `GamepadDesk.exe` рядом с исходниками. Для другого пути используйте `-Destination`.
+You can also adjust double press and hold durations, calibrate sticks, test vibration, minimize the application to the system tray and enable Windows startup.
 
-При реализации форматов отчётов PlayStation использованы сведения из [описания HID в Linux](https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux-stable/%2B/master/drivers/hid/hid-playstation.c) и [документации Microsoft по HID](https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-api).
+## 🕹️ Stick Calibration
+
+1. Open **Settings**.
+2. Press **Start** under Stick Calibration.
+3. Keep both sticks still for the first two seconds.
+4. Slowly rotate both sticks in circles to their outer edges.
+
+Calibration is saved for controllers with the same connection name. Use the reset button to remove the calibration.
+
+## 🔊 Vibration Test
+
+Press **Test** under Vibration Test. A compatible controller will receive a short vibration pulse.
+
+Vibration availability depends on the controller and connection type.
+
+## 🖤 Themes and System Tray
+
+Choose from black, white and gray themes.
+
+The **To tray** button hides the application window. Click the Gamepad Desk icon in the notification area to restore it. The tray menu lets you stop output or exit the application.
+
+## 📁 Profiles
+
+Settings are automatically saved to
+
+`%LOCALAPPDATA%\GamepadDesk\profile.json`
+
+Use **Save…** and **Open…** to export and import JSON profiles. Profiles from version 1.3.1 are supported.
+
+## 🛠️ Building from Source
+
+Building requires Windows with .NET Framework 4.x and the C# compiler.
+
+Open PowerShell in the project directory and run
+
+```powershell
+.\Build.ps1
+```
+
+The build creates `GamepadDesk.exe`.
+
+To specify a different output filename, run
+
+```powershell
+.\Build.ps1 -Destination .\GamepadDesk-1.4.0.exe
+```
+
+Translations are stored in `Strings.txt` and embedded in the application during compilation.
+
+## 📋 System Requirements
+
+- Windows 10 or 11
+- Compatible gamepad
+- .NET Framework 4.x
+
+Gamepad Desk supports DualSense and DualShock 4 through HID, Xbox controllers through XInput, and generic controllers through WinMM.
+
+Some games and applications running with elevated privileges may not accept simulated input.
+
+## 📜 Acknowledgments
+
+The PlayStation controller implementation uses information from the [Linux HID documentation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux-stable/%2B/master/drivers/hid/hid-playstation.c) and [Microsoft HID documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-api).
